@@ -1,0 +1,2935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bharat Manager — The Corporate Leadership Challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* ==========================================================================
+     1. WARM PASTEL DESIGN TOKENS & BASE STYLES
+     ========================================================================== */
+  :root {
+    --cream: #FFFDF9;
+    --cream-soft: #FAF5EE;
+    --peach: #FFD8BE;
+    --peach-light: #FFECD9;
+    --peach-deep: #F4A261;
+    --lavender: #E2D9F3;
+    --lavender-light: #F3EEFC;
+    --lavender-deep: #8B6FC9;
+    --pink: #FAD2E1;
+    --pink-light: #FDEBF2;
+    --pink-deep: #E06D97;
+    --mint: #D1F2EB;
+    --mint-light: #EAF9F5;
+    --mint-deep: #2A9D8F;
+    --sky: #D6EAF8;
+    --sky-light: #EDF6FC;
+    --sky-deep: #4A90E2;
+    --ink: #2B2638;
+    --ink-soft: #564E6B;
+    --muted: #7C7393;
+    --border: #EAE0D5;
+    --gold: #D49B38;
+    --shadow-soft: 0 10px 28px rgba(43, 38, 56, 0.07);
+    --shadow-card: 0 6px 18px rgba(139, 111, 201, 0.08);
+    --radius-xl: 24px;
+    --radius-lg: 18px;
+    --radius-md: 13px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    background: linear-gradient(135deg, #FAF5EE 0%, #F5EFFB 50%, #EDF6FC 100%);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  button, input {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* ==========================================================================
+     2. MAIN APP SHELL & HEADER
+     ========================================================================== */
+  .app {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  .topbar {
+    background: linear-gradient(120deg, #FFECD9 0%, #FAD2E1 48%, #E2D9F3 100%);
+    border: 2px solid #FFFFFF;
+    border-radius: var(--radius-xl);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: var(--shadow-soft);
+    flex-wrap: wrap;
+  }
+
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--lavender-deep);
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .brand h1 {
+    margin: 6px 0 2px;
+    font-size: clamp(22px, 3.4vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: var(--ink);
+  }
+
+  .brand p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+
+  .level-track-box {
+    background: rgba(255, 255, 255, 0.88);
+    border: 1.5px solid #FFFFFF;
+    border-radius: var(--radius-lg);
+    padding: 12px 16px;
+    min-width: 280px;
+    flex: 0 1 380px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .level-pills {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .lvl-pill {
+    flex: 1;
+    text-align: center;
+    padding: 6px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--cream-soft);
+    color: var(--muted);
+    border: 1.5px solid var(--border);
+  }
+
+  .lvl-pill.active {
+    background: var(--lavender);
+    color: var(--ink);
+    border-color: var(--lavender-deep);
+  }
+
+  .lvl-pill.completed {
+    background: var(--mint);
+    color: #165B52;
+    border-color: var(--mint-deep);
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 5px;
+  }
+
+  .progress-bar-bg {
+    height: 10px;
+    background: var(--cream-soft);
+    border-radius: 99px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #F4A261, #E06D97, #8B6FC9, #2A9D8F);
+    border-radius: 99px;
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ==========================================================================
+     3. KPI STATS STRIP
+     ========================================================================== */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin: 14px 0;
+  }
+
+  .stat-card {
+    background: var(--cream);
+    border: 2px solid #FFFFFF;
+    border-radius: var(--radius-lg);
+    padding: 12px 15px;
+    box-shadow: var(--shadow-card);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card.peach { background: linear-gradient(145deg, #FFFDF9, #FFECD9); }
+  .stat-card.mint { background: linear-gradient(145deg, #FFFDF9, #EAF9F5); }
+  .stat-card.sky { background: linear-gradient(145deg, #FFFDF9, #EDF6FC); }
+  .stat-card.pink { background: linear-gradient(145deg, #FFFDF9, #FDEBF2); }
+  .stat-card.lavender { background: linear-gradient(145deg, #FFFDF9, #F3EEFC); }
+
+  .stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+  }
+
+  .stat-val {
+    font-size: 23px;
+    font-weight: 800;
+    margin: 4px 0 6px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .delta-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 99px;
+    animation: popFade 2.2s forwards;
+  }
+
+  .delta-plus { background: var(--mint); color: #145A50; }
+  .delta-minus { background: var(--pink); color: #8A244B; }
+
+  @keyframes popFade {
+    0% { opacity: 0; transform: translateY(6px) scale(0.85); }
+    15% { opacity: 1; transform: translateY(0) scale(1); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-6px); }
+  }
+
+  .mini-meter {
+    height: 6px;
+    background: rgba(43, 38, 56, 0.08);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .mini-meter span {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  /* ==========================================================================
+     4. WORKSPACE LAYOUT: OFFICE CANVAS + SIDEBAR
+     ========================================================================== */
+  .main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.85fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  .card {
+    background: var(--cream);
+    border: 2px solid #FFFFFF;
+    border-radius: var(--radius-xl);
+    padding: 18px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .card-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .rank-pill {
+    background: var(--lavender);
+    color: var(--ink);
+    border: 1.5px solid var(--lavender-deep);
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+  }
+
+  .canvas-wrap {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 2px solid var(--border);
+    background: #FAF5EE;
+  }
+
+  #world {
+    width: 100%;
+    display: block;
+    touch-action: none;
+    cursor: pointer;
+  }
+
+  .controls-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    background: var(--cream-soft);
+    padding: 10px 14px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 38px);
+    gap: 4px;
+  }
+
+  .dpad button {
+    height: 36px;
+    border: 1.5px solid var(--border);
+    background: var(--cream);
+    color: var(--ink);
+    border-radius: 10px;
+    font-weight: 800;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+  }
+
+  .dpad button:hover {
+    background: var(--peach-light);
+    border-color: var(--peach-deep);
+  }
+
+  .nav-hint {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .near-prompt {
+    display: inline-block;
+    margin-top: 3px;
+    font-weight: 700;
+    color: var(--lavender-deep);
+  }
+
+  /* Buttons */
+  .btn {
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-md);
+    padding: 11px 16px;
+    font-weight: 700;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #8B6FC9, #E06D97);
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(139, 111, 201, 0.28);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+  }
+
+  .btn-mint {
+    background: var(--mint);
+    color: #145A50;
+    border-color: var(--mint-deep);
+  }
+
+  .btn-peach {
+    background: var(--peach-light);
+    color: #7A3E10;
+    border-color: var(--peach-deep);
+  }
+
+  .btn-lavender {
+    background: var(--lavender-light);
+    color: #4A357A;
+    border-color: var(--lavender-deep);
+  }
+
+  .btn-sky {
+    background: var(--sky-light);
+    color: #1D4E89;
+    border-color: var(--sky-deep);
+  }
+
+  .btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* ==========================================================================
+     5. COCO VOICE ASSISTANT CARD
+     ========================================================================== */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .coco-card {
+    background: linear-gradient(145deg, #FDEBF2 0%, #F3EEFC 55%, #FFECD9 100%);
+    border: 2px solid #FFFFFF;
+    border-radius: var(--radius-xl);
+    padding: 16px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .coco-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .coco-avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FFD8BE, #FAD2E1);
+    border: 2.5px solid #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    position: relative;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(224, 109, 151, 0.22);
+  }
+
+  .coco-avatar.speaking::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 2.5px solid var(--pink-deep);
+    animation: pulseRing 1.2s infinite;
+  }
+
+  @keyframes pulseRing {
+    0% { transform: scale(0.95); opacity: 0.9; }
+    100% { transform: scale(1.22); opacity: 0; }
+  }
+
+  .coco-meta h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .coco-tag {
+    font-size: 10px;
+    background: #FFFFFF;
+    color: var(--pink-deep);
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-weight: 800;
+  }
+
+  .coco-meta small {
+    color: var(--ink-soft);
+    font-size: 12px;
+  }
+
+  .coco-bubble {
+    margin-top: 11px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1.5px solid #FFFFFF;
+    border-radius: 14px;
+    padding: 11px 13px;
+    font-size: 12.8px;
+    line-height: 1.55;
+    color: var(--ink);
+    min-height: 58px;
+  }
+
+  .coco-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .coco-actions .btn {
+    padding: 7px 11px;
+    font-size: 11.5px;
+    flex: 1;
+  }
+
+  /* Mission List */
+  .mission-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border);
+    background: var(--cream-soft);
+    margin-bottom: 8px;
+    transition: all 0.2s ease;
+  }
+
+  .mission-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .mission-item.active {
+    background: var(--lavender-light);
+    border-color: var(--lavender-deep);
+    transform: translateX(3px);
+  }
+
+  .mission-item.done {
+    background: var(--mint-light);
+    border-color: var(--mint-deep);
+  }
+
+  .mission-item.wrong-done {
+    background: var(--peach-light);
+    border-color: var(--peach-deep);
+  }
+
+  .mission-icon {
+    font-size: 24px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .mission-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mission-info b {
+    display: block;
+    font-size: 12.5px;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mission-info small {
+    font-size: 11px;
+    color: var(--ink-soft);
+  }
+
+  /* ==========================================================================
+     6. SCENARIO MODAL, COUNTDOWN TIMER & REACTIONS
+     ========================================================================== */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(43, 38, 56, 0.55);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+
+  .modal {
+    background: var(--cream);
+    border: 3px solid #FFFFFF;
+    width: min(650px, 100%);
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: var(--radius-xl);
+    padding: 22px;
+    box-shadow: 0 24px 70px rgba(43, 38, 56, 0.25);
+    position: relative;
+  }
+
+  .modal.celebrate-anim {
+    animation: gentleBounce 0.55s ease;
+    border-color: var(--mint-deep);
+  }
+
+  .modal.support-anim {
+    animation: gentleNod 0.5s ease;
+    border-color: var(--peach-deep);
+  }
+
+  @keyframes gentleBounce {
+    0%, 100% { transform: scale(1); }
+    40% { transform: scale(1.02); }
+    70% { transform: scale(0.99); }
+  }
+
+  @keyframes gentleNod {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  .modal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .concept-badge {
+    background: var(--lavender);
+    color: var(--ink);
+    border: 1.5px solid var(--lavender-deep);
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+
+  /* Countdown Timer Widget */
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--mint-light);
+    border: 1.5px solid var(--mint-deep);
+    padding: 6px 13px;
+    border-radius: 99px;
+    font-weight: 800;
+    font-size: 13px;
+    color: #145A50;
+    transition: all 0.3s ease;
+  }
+
+  .timer-box.warning {
+    background: var(--peach-light);
+    border-color: var(--peach-deep);
+    color: #7A3E10;
+  }
+
+  .timer-box.danger {
+    background: var(--pink);
+    border-color: var(--pink-deep);
+    color: #8A244B;
+    animation: pulseTimer 0.8s infinite;
+  }
+
+  @keyframes pulseTimer {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .timer-bar-wrap {
+    height: 6px;
+    background: var(--cream-soft);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+
+  .timer-bar-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--mint-deep);
+    transition: width 0.25s linear, background-color 0.3s ease;
+  }
+
+  /* Employee Dialogue Card */
+  .dialogue-card {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: linear-gradient(135deg, #FFECD9, #FAF5EE);
+    border: 1.5px solid var(--peach);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+  }
+
+  .emp-avatar-lg {
+    font-size: 44px;
+    width: 62px;
+    height: 62px;
+    border-radius: 18px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .dialogue-body h3 {
+    margin: 0;
+    font-size: 16px;
+    color: var(--ink);
+  }
+
+  .dialogue-role {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .speech-quote {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+    border-left: 4px solid var(--peach-deep);
+    margin: 6px 0 0;
+  }
+
+  .context-note {
+    margin: 12px 0;
+    padding: 11px 14px;
+    background: var(--sky-light);
+    border: 1.5px solid var(--sky);
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .modal-tools {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .modal-tools .btn {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  .coco-hint-box {
+    background: var(--pink-light);
+    border: 1.5px solid var(--pink);
+    border-radius: var(--radius-md);
+    padding: 10px 13px;
+    font-size: 12.8px;
+    color: var(--ink);
+    margin-bottom: 12px;
+    display: flex;
+    gap: 9px;
+    align-items: center;
+  }
+
+  .question-title {
+    font-size: 15px;
+    font-weight: 800;
+    margin: 10px 0;
+    color: var(--ink);
+  }
+
+  .choice-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--cream-soft);
+    border: 2px solid var(--border);
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    margin-bottom: 9px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--ink);
+    font-weight: 500;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .choice-btn:hover:not(:disabled) {
+    background: var(--lavender-light);
+    border-color: var(--lavender-deep);
+    transform: translateX(3px);
+  }
+
+  .choice-letter {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .choice-btn.correct {
+    background: var(--mint);
+    border-color: var(--mint-deep);
+    color: #104940;
+    font-weight: 600;
+  }
+
+  .choice-btn.wrong {
+    background: var(--pink);
+    border-color: var(--pink-deep);
+    color: #741B3E;
+  }
+
+  .feedback-panel {
+    margin-top: 14px;
+    border-radius: var(--radius-lg);
+    padding: 15px;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  .feedback-panel.good {
+    background: var(--mint-light);
+    border: 2px solid var(--mint-deep);
+  }
+
+  .feedback-panel.support {
+    background: var(--peach-light);
+    border: 2px solid var(--peach-deep);
+  }
+
+  .feedback-header {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .learning-tip {
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 10px 12px;
+    border-radius: 11px;
+    font-size: 12.8px;
+  }
+
+  /* ==========================================================================
+     7. START SCREEN, LEVEL COMPLETE MODAL & CERTIFICATE SCREEN
+     ========================================================================== */
+  .fullscreen-modal {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #FFECD9 0%, #FAD2E1 45%, #E2D9F3 80%, #D6EAF8 100%);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    overflow-y: auto;
+  }
+
+  .welcome-card {
+    background: rgba(255, 253, 249, 0.94);
+    border: 3px solid #FFFFFF;
+    border-radius: 28px;
+    padding: 30px;
+    width: min(580px, 100%);
+    text-align: center;
+    box-shadow: 0 24px 65px rgba(43, 38, 56, 0.14);
+  }
+
+  .welcome-card h1 {
+    font-size: clamp(28px, 4.5vw, 38px);
+    margin: 8px 0 4px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .coco-intro-strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    background: var(--lavender-light);
+    border: 1.5px solid var(--lavender);
+    border-radius: 18px;
+    padding: 12px 15px;
+    margin: 16px 0;
+  }
+
+  .feature-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 14px 0;
+  }
+
+  .chip {
+    background: var(--mint-light);
+    border: 1px solid var(--mint-deep);
+    color: #165B52;
+    padding: 5px 11px;
+    border-radius: 99px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .name-input {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--lavender-deep);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    margin: 8px 0 14px;
+  }
+
+  .name-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(139, 111, 201, 0.2);
+  }
+
+  /* Level Complete Screen */
+  .levelup-box {
+    background: linear-gradient(145deg, #FFFDF9, #F3EEFC);
+    border: 3px solid #FFFFFF;
+    width: min(560px, 100%);
+    border-radius: 26px;
+    padding: 26px;
+    text-align: center;
+    box-shadow: 0 24px 70px rgba(43, 38, 56, 0.25);
+  }
+
+  .level-stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .lvl-stat {
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+  }
+
+  .lvl-stat span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .lvl-stat strong {
+    font-size: 20px;
+    color: var(--ink);
+  }
+
+  /* Certificate */
+  .cert-container {
+    background: var(--cream);
+    border: 3px solid #FFFFFF;
+    border-radius: 26px;
+    padding: 24px;
+    width: min(780px, 100%);
+    max-height: 94vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 65px rgba(43, 38, 56, 0.16);
+  }
+
+  .certificate {
+    background: linear-gradient(135deg, #FFFDF9 0%, #FFECD9 50%, #F3EEFC 100%);
+    border: 8px double var(--gold);
+    border-radius: 18px;
+    padding: 32px 24px;
+    text-align: center;
+    color: var(--ink);
+    margin: 16px 0;
+  }
+
+  .certificate h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 32px;
+    color: #9A6B1E;
+    margin: 6px 0;
+  }
+
+  .certificate .winner {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: #7D4E9E;
+    margin: 16px 0;
+    border-bottom: 2px dashed var(--gold);
+    display: inline-block;
+    padding: 0 24px 6px;
+  }
+
+  /* Celebration Confetti Canvas */
+  #fxCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 200;
+  }
+
+  @media (max-width: 960px) {
+    .main-grid {
+      grid-template-columns: 1fr;
+    }
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .stats-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .level-track-box {
+      min-width: 100%;
+    }
+  }
+
+  @media print {
+    body * {
+      visibility: hidden !important;
+    }
+    #printable, #printable * {
+      visibility: visible !important;
+    }
+    #printable {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="fxCanvas"></canvas>
+
+<!-- ========================================================================
+     START / WELCOME SCREEN WITH COCO
+     ======================================================================== -->
+<div id="startscreen" class="fullscreen-modal">
+  <div class="welcome-card">
+    <div style="font-size: 50px; line-height: 1;">🇮🇳🏢✨</div>
+    <div class="brand-badge" style="margin-top: 8px;">BHARAT ENTERPRISES • LEADERSHIP ACADEMY</div>
+    <h1>BHARAT MANAGER</h1>
+    <div style="color: #8B6FC9; font-weight: 800; font-size: 14px; letter-spacing: 0.5px;">
+      THE CORPORATE LEADERSHIP CHALLENGE
+    </div>
+
+    <div class="coco-intro-strip">
+      <div style="font-size: 38px;">👩🏽‍💼</div>
+      <div style="font-size: 13px; line-height: 1.5; color: var(--ink);">
+        <b>Namaste! I’m Coco, your Leadership Mentor.</b><br>
+        Walk through our warm pastel office, talk to team members across <b>3 progressive levels</b>, solve real workplace challenges before the timer runs out, and grow from <b>Team Lead</b> to <b>Vice President</b>!
+      </div>
+    </div>
+
+    <div class="feature-chips">
+      <span class="chip">🌸 3 Progressive Levels</span>
+      <span class="chip">⏱️ Timed Decisions</span>
+      <span class="chip">🎙️ Coco Voice Guide</span>
+      <span class="chip">📊 Live Team Consequences</span>
+    </div>
+
+    <label for="playerName" style="font-size: 12px; font-weight: 800; color: var(--ink-soft); display: block; margin-top: 8px;">
+      ENTER YOUR MANAGER NAME
+    </label>
+    <input id="playerName" class="name-input" maxlength="32" placeholder="Enter your name..." value="Aarohi Sharma">
+
+    <button class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 15px;" id="startBtn">
+      🚀 START LEADERSHIP JOURNEY WITH COCO
+    </button>
+    <p style="font-size: 11.5px; color: var(--muted); margin: 10px 0 0;">
+      Move using <b>WASD / Arrow Keys</b>, <b>Click/Tap</b> anywhere on the office floor, or use the on-screen D-pad.
+    </p>
+  </div>
+</div>
+
+<!-- ========================================================================
+     MAIN GAME INTERFACE
+     ======================================================================== -->
+<div class="app">
+  <!-- Header & Level Progression -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">🇮🇳 BHARAT ENTERPRISES • PASTEL EDITION</span>
+      <h1>Bharat Manager</h1>
+      <p id="levelSubtitle">Level 1: Team Lead — Foundations of Management</p>
+    </div>
+
+    <div class="level-track-box">
+      <div class="level-pills">
+        <div class="lvl-pill active" id="lvlPill0">Lv 1: Team Lead</div>
+        <div class="lvl-pill" id="lvlPill1">🔒 Lv 2: Manager</div>
+        <div class="lvl-pill" id="lvlPill2">🔒 Lv 3: VP</div>
+      </div>
+      <div class="progress-meta">
+        <span id="overallProgressText">Overall Career Progress: 0/12 Missions</span>
+        <span id="overallProgressPct">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="overallProgressBar"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 5 Live Organizational KPI Cards -->
+  <section class="stats-grid">
+    <div class="stat-card lavender">
+      <div class="stat-top"><span>🏆 Leadership Score</span></div>
+      <div class="stat-val" id="scoreVal">0</div>
+      <div class="mini-meter"><span id="scoreBar" style="width: 10%; background: #8B6FC9;"></span></div>
+    </div>
+
+    <div class="stat-card pink">
+      <div class="stat-top"><span>💖 Employee Morale</span></div>
+      <div class="stat-val" id="moraleVal">65%</div>
+      <div class="mini-meter"><span id="moraleBar" style="width: 65%; background: #E06D97;"></span></div>
+    </div>
+
+    <div class="stat-card mint">
+      <div class="stat-top"><span>⚡ Productivity</span></div>
+      <div class="stat-val" id="prodVal">65%</div>
+      <div class="mini-meter"><span id="prodBar" style="width: 65%; background: #2A9D8F;"></span></div>
+    </div>
+
+    <div class="stat-card sky">
+      <div class="stat-top"><span>🤝 Team Trust</span></div>
+      <div class="stat-val" id="trustVal">65%</div>
+      <div class="mini-meter"><span id="trustBar" style="width: 65%; background: #4A90E2;"></span></div>
+    </div>
+
+    <div class="stat-card peach">
+      <div class="stat-top"><span>📈 Company Health</span></div>
+      <div class="stat-val" id="perfVal">65%</div>
+      <div class="mini-meter"><span id="perfBar" style="width: 65%; background: #F4A261;"></span></div>
+    </div>
+  </section>
+
+  <!-- Main Interactive Office + Coco Sidebar -->
+  <div class="main-grid">
+    <!-- Left: Interactive Office Canvas -->
+    <main class="card">
+      <div class="card-header">
+        <div>
+          <h2>🏢 Interactive Corporate Office — Explore & Lead</h2>
+          <small style="color: var(--muted);">Walk up to or click an employee desk to hear their concern and make a decision.</small>
+        </div>
+        <span class="rank-pill" id="rankBadge">RANK: TEAM LEAD</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="world" width="780" height="480" aria-label="Interactive Pastel Corporate Office"></canvas>
+      </div>
+
+      <div class="controls-bar">
+        <div class="dpad" aria-label="Directional controls">
+          <span></span><button data-key="ArrowUp" title="Move Up">↑</button><span></span>
+          <button data-key="ArrowLeft" title="Move Left">←</button>
+          <button data-key="ArrowDown" title="Move Down">↓</button>
+          <button data-key="ArrowRight" title="Move Right">→</button>
+        </div>
+
+        <div class="nav-hint">
+          <b>Move:</b> WASD / Arrows or Click on floor &nbsp;•&nbsp; <b>Talk:</b> E / Space<br>
+          <span class="near-prompt" id="nearPrompt">✨ Walk toward any team member with a glowing badge!</span>
+        </div>
+
+        <button class="btn btn-primary" id="interactBtn" disabled>
+          💬 TALK TO EMPLOYEE
+        </button>
+      </div>
+    </main>
+
+    <!-- Right: Coco Assistant & Current Level Missions -->
+    <aside class="sidebar">
+      <!-- Coco Assistant Widget -->
+      <section class="coco-card">
+        <div class="coco-header">
+          <div class="coco-avatar" id="cocoAvatar">👩🏽‍💼</div>
+          <div class="coco-meta">
+            <h3>Coco <span class="coco-tag">INDIAN VOICE AI</span></h3>
+            <small id="cocoStatus">Warm Leadership Mentor • Ready</small>
+          </div>
+        </div>
+        <div class="coco-bubble" id="cocoSubtitle">
+          "Namaste! I'm Coco. Walk up to your colleagues in the office to understand their challenges and guide them with empathy and wisdom."
+        </div>
+        <div class="coco-actions">
+          <button class="btn btn-lavender" id="voiceToggleBtn">🔊 Voice: ON</button>
+          <button class="btn btn-peach" id="replayCocoBtn">🔁 Replay Coco</button>
+        </div>
+      </section>
+
+      <!-- Current Level Missions -->
+      <section class="card">
+        <div class="card-header" style="margin-bottom: 10px;">
+          <h2 id="levelMissionHeading">🧭 Level 1 Missions</h2>
+          <span class="rank-pill" id="levelCountPill" style="background: var(--mint-light); border-color: var(--mint-deep);">0/4</span>
+        </div>
+        <div id="missionList"></div>
+      </section>
+
+      <!-- Quick Leadership Guide -->
+      <section class="card" style="background: linear-gradient(145deg, #FFFDF9, #EDF6FC);">
+        <h2 style="font-size: 14px; margin: 0 0 6px;">💡 Manager's Quick Tip</h2>
+        <p style="margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--ink-soft);">
+          Watch the <b>countdown timer</b> during each conversation! If you need a nudge, click <b>"Ask Coco for a Hint"</b> inside any scenario. Employees' mood icons on the floor reflect your decisions!
+        </p>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<!-- ========================================================================
+     SCENARIO & DECISION MODAL WITH TIMER + COCO COACHING
+     ======================================================================== -->
+<div class="overlay" id="quizOverlay">
+  <div class="modal" id="scenarioModal">
+    <div class="modal-top">
+      <span class="concept-badge" id="theoryTag">MASLOW'S HIERARCHY</span>
+      <div class="timer-box" id="timerBox">
+        <span>⏱️</span>
+        <span id="timerText">35s</span>
+      </div>
+    </div>
+
+    <div class="timer-bar-wrap">
+      <div class="timer-bar-fill" id="timerBarFill"></div>
+    </div>
+
+    <div class="dialogue-card">
+      <div class="emp-avatar-lg" id="empEmoji">👨🏽‍💻</div>
+      <div class="dialogue-body">
+        <h3 id="empName">Aarav Sharma</h3>
+        <div class="dialogue-role" id="empJob">Operations Associate • Level 1</div>
+        <p class="speech-quote" id="empQuote">"Sir, I've been skipping meals to finish back-to-back tasks..."</p>
+      </div>
+    </div>
+
+    <div class="context-note" id="scenarioContext">
+      Workplace situation details appear here.
+    </div>
+
+    <div class="modal-tools">
+      <button class="btn btn-sky" id="listenEmpBtn">🗣️ Hear Employee & Situation</button>
+      <button class="btn btn-peach" id="askHintBtn">💡 Ask Coco for a Hint</button>
+    </div>
+
+    <div class="coco-hint-box hidden" id="cocoHintBox">
+      <span style="font-size: 22px;">👩🏽‍💼</span>
+      <div id="cocoHintText">Coco's hint appears here.</div>
+    </div>
+
+    <div class="question-title" id="questionPrompt">As their manager, what is your best decision?</div>
+    <div id="answersContainer"></div>
+
+    <div class="feedback-panel hidden" id="feedbackPanel"></div>
+
+    <button class="btn btn-primary hidden" id="continueBtn" style="width: 100%; margin-top: 14px; padding: 13px;">
+      RETURN TO OFFICE →
+    </button>
+  </div>
+</div>
+
+<!-- ========================================================================
+     LEVEL COMPLETION CELEBRATION MODAL
+     ======================================================================== -->
+<div class="overlay" id="levelCompleteOverlay">
+  <div class="levelup-box">
+    <div style="font-size: 52px;">🎉🌟🏅</div>
+    <span class="concept-badge" id="lvlCompleteBadge" style="background: var(--mint); border-color: var(--mint-deep);">
+      LEVEL 1 COMPLETED!
+    </span>
+    <h2 id="lvlCompleteTitle" style="margin: 10px 0 6px; font-size: 25px;">Promoted to Operations Manager!</h2>
+    <p id="lvlCompleteDesc" style="font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; margin: 0;">
+      Coco's celebratory summary appears here.
+    </p>
+
+    <div class="level-stats-row">
+      <div class="lvl-stat">
+        <span>SCORE</span>
+        <strong id="lvlStatScore">400</strong>
+      </div>
+      <div class="lvl-stat">
+        <span>MORALE</span>
+        <strong id="lvlStatMorale">85%</strong>
+      </div>
+      <div class="lvl-stat">
+        <span>COMPANY HEALTH</span>
+        <strong id="lvlStatPerf">82%</strong>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="nextLevelBtn" style="width: 100%; padding: 14px; font-size: 14.5px;">
+      UNLOCK & ENTER NEXT LEVEL →
+    </button>
+  </div>
+</div>
+
+<!-- ========================================================================
+     FINAL CERTIFICATE SCREEN
+     ======================================================================== -->
+<div id="finishscreen" class="fullscreen-modal hidden">
+  <div class="cert-container">
+    <div style="text-align: center;">
+      <div style="font-size: 46px;">🏆🇮🇳🎓</div>
+      <h1 style="margin: 4px 0; font-size: 28px;">Corporate Leadership Journey Complete!</h1>
+      <p id="finalSummaryText" style="color: var(--ink-soft); font-size: 14px; margin: 4px 0 10px;"></p>
+    </div>
+
+    <div id="printable">
+      <div class="certificate">
+        <div style="letter-spacing: 3px; font-size: 12px; font-weight: 800; color: #9A6B1E;">
+          BHARAT ENTERPRISES • LEADERSHIP ACADEMY
+        </div>
+        <div style="font-size: 38px; margin: 10px 0;">🏅</div>
+        <h2>CERTIFICATE</h2>
+        <div style="font-size: 13px; letter-spacing: 3px; font-weight: 800; color: var(--ink-soft);">
+          OF CORPORATE LEADERSHIP EXCELLENCE
+        </div>
+        <p style="margin-top: 22px; font-size: 14px;">This is proudly awarded to</p>
+        <div class="winner" id="certWinnerName">Aarohi Sharma</div>
+        <p style="line-height: 1.7; max-width: 540px; margin: 0 auto; font-size: 14px;">
+          For successfully mastering all three leadership levels—<b>Team Lead</b>, <b>Operations Manager</b>, and <b>Vice President</b>—and demonstrating excellence in Principles of Management, Employee Empathy, Strategic Execution, and Ethical Decision-Making.
+        </p>
+        <div style="margin-top: 22px; font-weight: 800; font-size: 13px; color: var(--ink);" id="certMetrics">
+          FINAL SCORE: 1200 PTS • COMPANY PERFORMANCE: 92%
+        </div>
+        <p id="certDate" style="font-size: 12px; color: var(--muted); margin-top: 6px;"></p>
+        <div style="margin-top: 12px; color: #9A6B1E; font-weight: 800; font-size: 12px; letter-spacing: 2px;">
+          ★ EMPATHY • STRATEGY • INTEGRITY ★
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+      <button class="btn btn-primary" onclick="window.print()">🖨️ Print / Save Certificate</button>
+      <button class="btn btn-lavender" id="replayFinalCocoBtn">🔊 Hear Coco's Closing Message</button>
+      <button class="btn btn-mint" id="playAgainBtn">↻ Play Again</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  /* ========================================================================
+     1. WEB AUDIO SYNTHESIZER (NO EXTERNAL SOUND URLS NEEDED)
+     ======================================================================== */
+  let audioCtx = null;
+  function ensureAudio() {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playTone(freq, duration = 0.18, type = 'sine', gainVal = 0.12, delay = 0) {
+    try {
+      ensureAudio();
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(gainVal, audioCtx.currentTime + delay + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + delay);
+      osc.stop(audioCtx.currentTime + delay + duration + 0.02);
+    } catch (e) {}
+  }
+
+  const SFX = {
+    step() { playTone(320, 0.05, 'sine', 0.02); },
+    open() {
+      playTone(523.25, 0.14, 'triangle', 0.09, 0);
+      playTone(659.25, 0.18, 'triangle', 0.09, 0.09);
+    },
+    tick() { playTone(880, 0.06, 'sine', 0.05, 0); },
+    correct() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+        playTone(f, 0.24, 'triangle', 0.12, idx * 0.09);
+      });
+    },
+    wrong() {
+      playTone(392.0, 0.22, 'sine', 0.1, 0);
+      playTone(329.63, 0.32, 'sine', 0.1, 0.16);
+    },
+    levelUp() {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, idx) => {
+        playTone(f, 0.28, 'triangle', 0.13, idx * 0.1);
+      });
+    }
+  };
+
+  /* ========================================================================
+     2. COCO — FRIENDLY INDIAN FEMALE VOICE ASSISTANT
+     ======================================================================== */
+  const Coco = {
+    enabled: true,
+    lastMessage: '',
+    selectedVoice: null,
+
+    initVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const pick = () => {
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices.length) return;
+        // Prioritize Indian English female voices (Heera, Neerja, Google हिन्दी/English India, Raveena, etc.)
+        const preferred = [
+          v => /en[-_]IN/i.test(v.lang) && /(heera|neerja|raveena|priya|kavya|female|woman|google)/i.test(v.name),
+          v => /en[-_]IN/i.test(v.lang),
+          v => /hi[-_]IN/i.test(v.lang) && /female|google|lekha|kalpana/i.test(v.name),
+          v => /en/i.test(v.lang) && /(female|samantha|zira|victoria|veena|tessa|karen)/i.test(v.name),
+          v => /en/i.test(v.lang)
+        ];
+        for (const test of preferred) {
+          const match = voices.find(test);
+          if (match) {
+            this.selectedVoice = match;
+            break;
+          }
+        }
+      };
+      pick();
+      window.speechSynthesis.onvoiceschanged = pick;
+    },
+
+    speak(text, statusLabel = 'Coco is speaking...') {
+      this.lastMessage = text;
+      const subEl = document.getElementById('cocoSubtitle');
+      const statusEl = document.getElementById('cocoStatus');
+      const avatarEl = document.getElementById('cocoAvatar');
+
+      if (subEl) subEl.textContent = `"${text}"`;
+      if (!this.enabled || !('speechSynthesis' in window)) {
+        if (statusEl) statusEl.textContent = this.enabled ? 'Subtitles Active' : 'Voice Muted (Subtitles On)';
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        if (this.selectedVoice) utter.voice = this.selectedVoice;
+        utter.lang = 'en-IN';
+        utter.rate = 0.96;
+        utter.pitch = 1.08; // Warm, gentle female pitch
+
+        utter.onstart = () => {
+          if (avatarEl) avatarEl.classList.add('speaking');
+          if (statusEl) statusEl.textContent = statusLabel;
+        };
+        utter.onend = utter.onerror = () => {
+          if (avatarEl) avatarEl.classList.remove('speaking');
+          if (statusEl) statusEl.textContent = 'Warm Leadership Mentor • Ready';
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    },
+
+    stop() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      const avatarEl = document.getElementById('cocoAvatar');
+      if (avatarEl) avatarEl.classList.remove('speaking');
+    }
+  };
+  Coco.initVoices();
+
+  /* ========================================================================
+     3. MULTI-LEVEL CURRICULUM (3 LEVELS × 4 REALISTIC SCENARIOS = 12)
+     ======================================================================== */
+  const LEVELS = [
+    {
+      id: 0,
+      name: 'Level 1: Team Lead',
+      subtitle: 'Level 1: Team Lead — Foundations of Management',
+      rank: 'TEAM LEAD',
+      nextRank: 'OPERATIONS MANAGER',
+      timeLimit: 40,
+      intro: 'Welcome to Level 1 as Team Lead! Meet your four team members across the office. Focus on basic human needs, clear workflows, and respectful communication.',
+      missions: [
+        {
+          id: 'L1_M1',
+          theory: "MASLOW'S HIERARCHY • PHYSIOLOGICAL NEEDS",
+          title: 'Rest & Basic Well-Being',
+          empName: 'Aarav Sharma',
+          empJob: 'Operations Associate',
+          emoji: '👨🏽‍💻',
+          zone: 'Operations Bay',
+          x: 135, y: 125,
+          quote: 'Sir, I have been working non-stop since morning and skipping lunch just to clear tickets. My focus is dropping fast.',
+          context: 'Aarav is exhausted from continuous shifts without proper meal breaks. His error rate is rising and his energy is depleted.',
+          hint: "Think of the very bottom tier of Maslow's pyramid—before recognition or awards, what basic physical needs must be satisfied first?",
+          question: 'According to Maslow’s Hierarchy of Needs, what should you do first?',
+          options: [
+            {
+              text: 'Schedule mandatory meal and rest breaks, ensure proper hydration facilities, and balance his daily workload.',
+              correct: true,
+              why: 'Spot on! Physiological needs like food, rest, and health form the foundation of Maslow’s hierarchy. Without them, higher motivation cannot thrive.',
+              tip: 'Learning Tip: Always safeguard basic physiological and safety needs before expecting peak performance.'
+            },
+            {
+              text: 'Announce him as "Hustler of the Week" on the notice board while keeping his schedule unchanged.',
+              correct: false,
+              why: 'Esteem rewards cannot substitute for basic physical rest and nutrition. Overworked employees soon burn out.',
+              tip: 'Learning Tip: In Maslow’s theory, lower-level needs must be addressed before esteem motivators become effective.'
+            },
+            {
+              text: 'Increase his daily ticket target so he learns to work faster under pressure.',
+              correct: false,
+              why: 'Adding more pressure to a fatigued employee increases mistakes and damages morale.',
+              tip: 'Learning Tip: Sustainable productivity comes from healthy pacing, not exhaustion.'
+            },
+            {
+              text: 'Tell him to manage his breaks on his own without adjusting team deadlines.',
+              correct: false,
+              why: 'Ignoring workload root causes leaves the employee feeling unsupported.',
+              tip: 'Learning Tip: Proactive managers remove structural barriers to employee well-being.'
+            }
+          ]
+        },
+        {
+          id: 'L1_M2',
+          theory: "TAYLOR'S SCIENTIFIC MANAGEMENT",
+          title: 'Standardizing Work Methods',
+          empName: 'Priya Verma',
+          empJob: 'Quality & Process Lead',
+          emoji: '👩🏻‍💼',
+          zone: 'Process Lab',
+          x: 645, y: 125,
+          quote: 'Everyone on the floor uses a different checklist to verify client orders. We waste hours fixing avoidable rework!',
+          context: 'Without a unified workflow, team members rely on guesswork, leading to inconsistent quality and delayed dispatches.',
+          hint: 'Frederick Taylor believed there is "one best way" to perform a task using scientific study and training.',
+          question: 'Which action best applies Taylor’s Scientific Management principles?',
+          options: [
+            {
+              text: 'Analyze the workflow scientifically, document the single best standardized method, and train everyone on it.',
+              correct: true,
+              why: 'Excellent! Taylor advocated replacing rule-of-thumb habits with scientifically tested methods and systematic worker training.',
+              tip: 'Learning Tip: Standardization + proper training eliminates wasted motion and boosts consistent quality.'
+            },
+            {
+              text: 'Let each employee invent their own shortcut so they feel completely independent.',
+              correct: false,
+              why: 'Unstructured trial-and-error is what Taylor called "rule-of-thumb" work, which causes inconsistency and delays.',
+              tip: 'Learning Tip: Creative freedom works best after core operational standards are clear.'
+            },
+            {
+              text: 'Penalize employees financially every time a dispatch is delayed.',
+              correct: false,
+              why: 'Punishing workers without fixing a broken process creates fear rather than efficiency.',
+              tip: 'Learning Tip: Fix the system and train the team before judging outcomes.'
+            },
+            {
+              text: 'Cancel training sessions to save time and ask everyone to double their speed.',
+              correct: false,
+              why: 'Rushing without training multiplies defects and rework.',
+              tip: 'Learning Tip: Scientific selection and training are pillars of Taylor’s approach.'
+            }
+          ]
+        },
+        {
+          id: 'L1_M3',
+          theory: "FAYOL'S UNITY OF COMMAND",
+          title: 'Conflicting Instructions',
+          empName: 'Rahul Mehta',
+          empJob: 'Client Coordinator',
+          emoji: '👨🏻‍💼',
+          zone: 'Coordination Desk',
+          x: 135, y: 365,
+          quote: 'Two different supervisors gave me opposite priorities for this afternoon. Whichever I obey, the other gets upset!',
+          context: 'Rahul is caught between dual reporting lines, causing confusion, anxiety, and stalled client deliverables.',
+          hint: 'Henri Fayol warned that dual command undermines authority and discipline. How many bosses should an employee report to?',
+          question: 'Which of Henri Fayol’s 14 Principles resolves Rahul’s dilemma?',
+          options: [
+            {
+              text: 'Unity of Command: Establish one clear reporting manager for Rahul and align priorities between supervisors.',
+              correct: true,
+              why: 'Well done! Fayol’s Unity of Command states that an employee should receive orders from only one superior to avoid confusion.',
+              tip: 'Learning Tip: Clear reporting lines prevent role conflict and protect accountability.'
+            },
+            {
+              text: 'Scalar Chain: Ask Rahul to escalate both supervisors to the Board of Directors immediately.',
+              correct: false,
+              why: 'Escalating straight to the board bypasses practical operational alignment.',
+              tip: 'Learning Tip: Unity of Command directly addresses dual instructions.'
+            },
+            {
+              text: 'Esprit de Corps: Tell Rahul to work overtime so he can satisfy both supervisors.',
+              correct: false,
+              why: 'Team spirit does not fix contradictory instructions from two bosses.',
+              tip: 'Learning Tip: Structural clarity must come first.'
+            },
+            {
+              text: 'Centralization: Stop Rahul from asking questions and make him guess the priority.',
+              correct: false,
+              why: 'Guesswork leads to errors and unfair blame.',
+              tip: 'Learning Tip: Managers must align among themselves rather than confuse staff.'
+            }
+          ]
+        },
+        {
+          id: 'L1_M4',
+          theory: 'WORKPLACE COMMUNICATION & ACTIVE LISTENING',
+          title: 'Bridging Team Silos',
+          empName: 'Sneha Kapoor',
+          empJob: 'Business Analyst',
+          emoji: '👩🏼‍💻',
+          zone: 'Analytics Corner',
+          x: 645, y: 365,
+          quote: 'Important requirement updates are buried in long email chains. Half the team misses changes until the last minute!',
+          context: 'Miscommunication between analysts and developers has caused two missed handoffs this week.',
+          hint: 'Effective communication requires two-way clarity, concise channels, and confirmation of understanding.',
+          question: 'How can you improve team communication right away?',
+          options: [
+            {
+              text: 'Introduce brief 10-minute daily stand-ups with a shared action board and confirm key takeaways together.',
+              correct: true,
+              why: 'Fantastic! Short interactive check-ins combined with a visual tracker ensure clarity, feedback, and alignment.',
+              tip: 'Learning Tip: Communication is only complete when the message is received and understood.'
+            },
+            {
+              text: 'Send even longer 5-page emails marked "URGENT" every morning.',
+              correct: false,
+              why: 'Information overload reduces reading comprehension and hides critical updates.',
+              tip: 'Learning Tip: Concise, structured communication beats lengthy monologues.'
+            },
+            {
+              text: 'Restrict team members from messaging each other directly so everyone stays quiet.',
+              correct: false,
+              why: 'Reducing dialogue creates silos and slows problem-solving.',
+              tip: 'Learning Tip: Healthy teams thrive on open, structured channels.'
+            },
+            {
+              text: 'Wait until the monthly review meeting to discuss missed updates.',
+              correct: false,
+              why: 'Delayed feedback allows small misunderstandings to become major project delays.',
+              tip: 'Learning Tip: Timely feedback prevents costly rework.'
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: 1,
+      name: 'Level 2: Operations Manager',
+      subtitle: 'Level 2: Operations Manager — Team Dynamics & Performance',
+      rank: 'OPERATIONS MANAGER',
+      nextRank: 'VICE PRESIDENT',
+      timeLimit: 35,
+      intro: 'Congratulations on becoming Operations Manager! Level 2 brings deeper human challenges: resolving team conflicts, delegating smartly, coaching performance, and preventing burnout.',
+      missions: [
+        {
+          id: 'L2_M1',
+          theory: 'CONFLICT RESOLUTION • COLLABORATIVE APPROACH',
+          title: 'Resolving Team Friction',
+          empName: 'Kabir Nair',
+          empJob: 'Senior Product Designer',
+          emoji: '👨🏽‍🎨',
+          zone: 'Design Studio',
+          x: 135, y: 125,
+          quote: 'Vikram in Engineering keeps rejecting my UI specs without discussion, and now we barely speak during meetings.',
+          context: 'Interpersonal tension between Design and Engineering is slowing down the flagship app release.',
+          hint: 'Avoid ignoring the conflict or taking sides blindly. Bring both parties together around shared goals.',
+          question: 'What is the most constructive way to resolve this workplace conflict?',
+          options: [
+            {
+              text: 'Facilitate a calm joint discussion where both share constraints, focusing on shared user goals and compromise.',
+              correct: true,
+              why: 'Great leadership! Collaborative problem-solving addresses root technical constraints while rebuilding mutual respect.',
+              tip: 'Learning Tip: Attack the problem together, never the person.'
+            },
+            {
+              text: 'Publicly scold Vikram in front of the whole department so Kabir feels vindicated.',
+              correct: false,
+              why: 'Public humiliation deepens resentment and destroys psychological safety.',
+              tip: 'Learning Tip: Praise in public; coach and mediate with empathy.'
+            },
+            {
+              text: 'Tell them to avoid each other completely and communicate only through you.',
+              correct: false,
+              why: 'Acting as a permanent middleman creates bottlenecks and avoids healing the working relationship.',
+              tip: 'Learning Tip: Equip teammates to collaborate directly.'
+            },
+            {
+              text: 'Ignore the tension and hope it disappears after the product launches.',
+              correct: false,
+              why: 'Unresolved conflict escalates and harms future collaboration.',
+              tip: 'Learning Tip: Early mediation prevents toxic team dynamics.'
+            }
+          ]
+        },
+        {
+          id: 'L2_M2',
+          theory: 'EFFECTIVE DELEGATION & EMPOWERMENT',
+          title: 'Breaking the Bottleneck',
+          empName: 'Ananya Iyer',
+          empJob: 'Assistant Team Lead',
+          emoji: '👩🏽‍💼',
+          zone: 'Project Hub',
+          x: 645, y: 125,
+          quote: 'You are reviewing every minor draft yourself, so approvals take two days. Our senior analysts are ready to take ownership!',
+          context: 'Micromanagement is slowing approvals and preventing capable team members from developing leadership skills.',
+          hint: 'True delegation pairs clear expectations and authority with periodic check-ins—not total abandonment or micromanagement.',
+          question: 'How should you delegate effectively to empower your team?',
+          options: [
+            {
+              text: 'Define clear outcomes, grant decision authority to capable staff, and set milestone check-ins for support.',
+              correct: true,
+              why: 'Brilliant! Effective delegation combines clarity, autonomy, and accountability, freeing you for strategic priorities.',
+              tip: 'Learning Tip: Delegate results and authority, not just mechanical tasks.'
+            },
+            {
+              text: 'Continue approving every comma and color choice yourself to ensure zero mistakes.',
+              correct: false,
+              why: 'Micromanagement demotivates skilled staff and makes you a single point of failure.',
+              tip: 'Learning Tip: Trusting your team builds future leaders.'
+            },
+            {
+              text: 'Hand over a complex client presentation with zero briefing and disappear until launch day.',
+              correct: false,
+              why: 'Dumping tasks without context or support sets employees up for failure.',
+              tip: 'Learning Tip: Delegation requires clear context and available guidance.'
+            },
+            {
+              text: 'Assign the easiest tasks to seniors and give high-risk client escalations to brand-new interns.',
+              correct: false,
+              why: 'Tasks should match capability and readiness while offering stretch growth.',
+              tip: 'Learning Tip: Match task complexity with skill and coaching.'
+            }
+          ]
+        },
+        {
+          id: 'L2_M3',
+          theory: 'PERFORMANCE MANAGEMENT & COACHING',
+          title: 'Constructive Performance Feedback',
+          empName: 'Rohan Kulkarni',
+          empJob: 'Sales Executive',
+          emoji: '👨🏻‍💼',
+          zone: 'Client Lounge',
+          x: 135, y: 365,
+          quote: 'My client conversion rate dropped this quarter. I am worried I might be fired, though I am not sure what I am doing wrong.',
+          context: 'Rohan is eager to improve but lacks specific feedback on his discovery calls and follow-up process.',
+          hint: 'Effective performance management focuses on specific behaviors, root causes, and an actionable growth plan.',
+          question: 'How should you handle Rohan’s performance dip?',
+          options: [
+            {
+              text: 'Hold a supportive 1-on-1 review of specific call behaviors, co-create an action plan, and pair him with a mentor.',
+              correct: true,
+              why: 'Wonderful! Specific, behavior-based coaching turns anxiety into clear skill development and higher confidence.',
+              tip: 'Learning Tip: Focus feedback on observable behaviors and future improvement.'
+            },
+            {
+              text: 'Tell him vaguely to "try harder next month" without reviewing any calls.',
+              correct: false,
+              why: 'Vague advice offers no practical path to improvement.',
+              tip: 'Learning Tip: Actionable feedback is specific, timely, and supportive.'
+            },
+            {
+              text: 'Compare him unfavorably to the top salesperson in front of the entire sales floor.',
+              correct: false,
+              why: 'Shaming lowers self-efficacy and triggers defensive behavior.',
+              tip: 'Learning Tip: Coach individuals against clear benchmarks, not public comparisons.'
+            },
+            {
+              text: 'Wait until the annual appraisal six months later to mention the drop.',
+              correct: false,
+              why: 'Waiting months wastes valuable learning time.',
+              tip: 'Learning Tip: Continuous coaching outperforms once-a-year surprises.'
+            }
+          ]
+        },
+        {
+          id: 'L2_M4',
+          theory: 'STRESS MANAGEMENT & HAWTHORNE HUMAN RELATIONS',
+          title: 'Preventing Team Burnout',
+          empName: 'Meera Joshi',
+          empJob: 'Customer Success Lead',
+          emoji: '👩🏽‍💻',
+          zone: 'Support Pod',
+          x: 645, y: 365,
+          quote: 'After back-to-back festive season launches, our support team is emotionally drained and absenteeism is creeping up.',
+          context: 'High stress and feeling unheard are eroding morale across the Customer Success division.',
+          hint: 'Remember the Hawthorne studies: employees thrive when leadership genuinely listens, involves them, and protects well-being.',
+          question: 'What is the best managerial response to team stress and dissatisfaction?',
+          options: [
+            {
+              text: 'Hold an open listening session, rotate high-stress queues, offer recovery time, and co-design realistic sprint goals.',
+              correct: true,
+              why: 'Spot on! Listening empathetically and rebalancing workloads directly lowers stress and rebuilds psychological safety.',
+              tip: 'Learning Tip: When employees feel heard and supported, resilience and engagement rebound.'
+            },
+            {
+              text: 'Send a motivational poster quote while adding weekend shifts to clear the backlog.',
+              correct: false,
+              why: 'Empty slogans paired with heavier hours deepen cynicism and burnout.',
+              tip: 'Learning Tip: Actions that protect well-being speak louder than slogans.'
+            },
+            {
+              text: 'Ban casual breaks so everyone stays glued to their monitors.',
+              correct: false,
+              why: 'Removing social recovery increases mental fatigue and turnover.',
+              tip: 'Learning Tip: Brief mental breaks sustain cognitive accuracy.'
+            },
+            {
+              text: 'Dismiss their stress as normal corporate life and change nothing.',
+              correct: false,
+              why: 'Ignoring burnout leads to costly attrition and poor customer service.',
+              tip: 'Learning Tip: Healthy teams deliver the best customer care.'
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: 2,
+      name: 'Level 3: Vice President',
+      subtitle: 'Level 3: Vice President — Strategy, Crisis & Ethics',
+      rank: 'VICE PRESIDENT',
+      nextRank: 'CHIEF EXECUTIVE OFFICER (CEO)',
+      timeLimit: 32,
+      intro: 'Welcome to the Executive Suite as Vice President! In Level 3, you will navigate high-stakes deadlines, scarce resources, ethical dilemmas, and organizational transformation.',
+      missions: [
+        {
+          id: 'L3_M1',
+          theory: 'SITUATIONAL LEADERSHIP & CRISIS DECISION-MAKING',
+          title: 'Major Server Outage Crisis',
+          empName: 'Vikram Singh',
+          empJob: 'VP of Infrastructure',
+          emoji: '👨🏽‍💼',
+          zone: 'Command Center',
+          x: 135, y: 125,
+          quote: 'A regional cloud outage just hit our payment gateway! Clients are panicking and engineers are waiting for clear direction.',
+          context: 'During an acute operational crisis, ambiguity wastes precious minutes while transparent communication preserves client trust.',
+          hint: 'In an active emergency, combine calm, decisive coordination with honest client updates.',
+          question: 'Which executive decision demonstrates strong crisis leadership?',
+          options: [
+            {
+              text: 'Activate the incident response protocol, assign clear recovery roles, and send transparent hourly updates to clients.',
+              correct: true,
+              why: 'Exemplary executive poise! Decisive role clarity speeds recovery while honest updates protect long-term client trust.',
+              tip: 'Learning Tip: Calm clarity + transparent communication turns crises into trust-builders.'
+            },
+            {
+              text: 'Hide the outage from clients and tell engineers to figure it out without a coordinator.',
+              correct: false,
+              why: 'Concealing outages destroys credibility when clients discover the truth.',
+              tip: 'Learning Tip: Transparency during incidents preserves reputation.'
+            },
+            {
+              text: 'Hold a 3-hour blame meeting to find out whose code failed before starting recovery.',
+              correct: false,
+              why: 'Blame during an outage delays restoration. Post-mortems belong after service is restored.',
+              tip: 'Learning Tip: Restore first, learn blamelessly afterward.'
+            },
+            {
+              text: 'Promise clients the system is 100% fine while transactions are failing.',
+              correct: false,
+              why: 'False assurances permanently damage enterprise partnerships.',
+              tip: 'Learning Tip: Integrity is non-negotiable in leadership.'
+            }
+          ]
+        },
+        {
+          id: 'L3_M2',
+          theory: 'RESOURCE ALLOCATION & PRIORITIZATION',
+          title: 'Tight Deadline & Scarce Budget',
+          empName: 'Divya Menon',
+          empJob: 'Program Director',
+          emoji: '👩🏽‍🏫',
+          zone: 'Strategy Room',
+          x: 645, y: 125,
+          quote: 'Our Q4 budget was trimmed by 20%, yet three departments want full funding before Friday’s board deadline.',
+          context: 'You have limited capital and two days to finalize a realistic execution roadmap without burning out teams.',
+          hint: 'Strategic leaders prioritize high-impact deliverables (Pareto 80/20 principle) rather than spreading resources too thin.',
+          question: 'How should you manage tight deadlines and constrained resources?',
+          options: [
+            {
+              text: 'Prioritize mission-critical deliverables by business impact, reallocate talent transparently, and negotiate scope on low-priority items.',
+              correct: true,
+              why: 'Strategic mastery! Focusing scarce resources on highest-value outcomes ensures on-time quality without team exhaustion.',
+              tip: 'Learning Tip: Strategy is choosing what NOT to do right now.'
+            },
+            {
+              text: 'Approve every single request at 100% scope and demand teams finish everything on a smaller budget.',
+              correct: false,
+              why: 'Overcommitting with fewer resources guarantees missed deadlines and quality failures.',
+              tip: 'Learning Tip: Realistic scope alignment protects delivery quality.'
+            },
+            {
+              text: 'Cut funding blindly across every team by 20% without reviewing project criticality.',
+              correct: false,
+              why: 'Uniform cuts starve vital initiatives while still funding low-value tasks.',
+              tip: 'Learning Tip: Allocate resources by strategic value, not mere averages.'
+            },
+            {
+              text: 'Postpone the decision until next month so you do not have to say no to anyone.',
+              correct: false,
+              why: 'Indecision paralyzes teams facing an immediate Friday deadline.',
+              tip: 'Learning Tip: Timely trade-offs empower teams to execute.'
+            }
+          ]
+        },
+        {
+          id: 'L3_M3',
+          theory: 'BUSINESS ETHICS & CORPORATE GOVERNANCE',
+          title: 'The Shortcut Temptation',
+          empName: 'Siddharth Rao',
+          empJob: 'Enterprise Accounts Head',
+          emoji: '👨🏻‍⚖️',
+          zone: 'Governance Suite',
+          x: 135, y: 365,
+          quote: 'A prospective client hinted they will sign a ₹2 Crore contract today if we backdate a compliance certificate and omit a known limitation.',
+          context: 'Signing the deal would hit your quarterly revenue target immediately, but falsifying records violates ethics and law.',
+          hint: 'Ethical leadership prioritizes long-term integrity and compliance over short-term financial gain.',
+          question: 'What is the right executive decision?',
+          options: [
+            {
+              text: 'Decline the unethical request firmly, disclose product capabilities honestly, and propose a compliant timeline.',
+              correct: true,
+              why: 'Outstanding integrity! Ethical governance protects the company from legal ruin and builds enduring stakeholder trust.',
+              tip: 'Learning Tip: True leadership never trades integrity for short-term numbers.'
+            },
+            {
+              text: 'Backdate the certificate quietly just this once to secure the ₹2 Crore target.',
+              correct: false,
+              why: 'Falsifying compliance records is fraudulent and exposes the organization to severe legal and reputational collapse.',
+              tip: 'Learning Tip: One ethical compromise destroys years of trust.'
+            },
+            {
+              text: 'Ask a junior associate to sign the backdated document so your own name stays clean.',
+              correct: false,
+              why: 'Shifting unethical liability onto subordinates is a grave abuse of authority.',
+              tip: 'Learning Tip: Leaders model ethical courage and protect their teams.'
+            },
+            {
+              text: 'Tell the client verbally that the limitation does not exist while leaving it hidden in fine print.',
+              correct: false,
+              why: 'Deception breaches trust and invites litigation.',
+              tip: 'Learning Tip: Honest transparency creates sustainable partnerships.'
+            }
+          ]
+        },
+        {
+          id: 'L3_M4',
+          theory: 'CHANGE MANAGEMENT & SHARED VISION',
+          title: 'Leading AI Workflow Adoption',
+          empName: 'Nandini Bose',
+          empJob: 'People & Culture Partner',
+          emoji: '👩🏽‍🎓',
+          zone: 'Innovation Atrium',
+          x: 645, y: 365,
+          quote: 'We are introducing new AI analytics tools next month, and many veteran employees fear their roles will become obsolete.',
+          context: 'Resistance to organizational change often stems from fear of the unknown and lack of involvement.',
+          hint: 'Kotter’s Change Management emphasizes communicating a clear vision, upskilling people, and involving champions early.',
+          question: 'How should you lead the team through this organizational change?',
+          options: [
+            {
+              text: 'Communicate how AI augments their roles, launch hands-on upskilling workshops, and involve team champions in rollout.',
+              correct: true,
+              why: 'Visionary leadership! Addressing fears transparently and investing in upskilling turns resistance into enthusiastic ownership.',
+              tip: 'Learning Tip: People support what they help create and feel equipped to master.'
+            },
+            {
+              text: 'Mandate the new tool overnight with a memo warning that anyone who struggles will be replaced.',
+              correct: false,
+              why: 'Fear-based mandates trigger anxiety, quiet resistance, and talent loss.',
+              tip: 'Learning Tip: Psychological safety accelerates adoption.'
+            },
+            {
+              text: 'Keep the rollout secret until the morning the old software is switched off.',
+              correct: false,
+              why: 'Sudden surprises destroy trust and cripple productivity.',
+              tip: 'Learning Tip: Early, honest communication builds readiness.'
+            },
+            {
+              text: 'Cancel all innovation permanently so nobody ever has to learn a new tool.',
+              correct: false,
+              why: 'Avoiding growth leaves the organization uncompetitive in a changing market.',
+              tip: 'Learning Tip: Supportive change leadership balances progress with empathy.'
+            }
+          ]
+        }
+      ]
+    }
+  ];
+
+  /* ========================================================================
+     4. GAME STATE & KPI ENGINE
+     ======================================================================== */
+  const state = {
+    playerName: 'Aarohi Sharma',
+    levelIdx: 0,
+    unlockedLevel: 0,
+    score: 0,
+    morale: 65,
+    productivity: 65,
+    trust: 65,
+    // Map of missionId -> { completed: true, correct: boolean }
+    results: {},
+    player: { x: 390, y: 245, targetX: null, targetY: null, walkTick: 0 },
+    keys: {},
+    nearMissionIdx: null,
+    activeMissionIdx: null,
+    answered: false,
+    timerId: null,
+    timeLeft: 40,
+    timeMax: 40,
+    running: false,
+    rafId: 0
+  };
+
+  const $ = id => document.getElementById(id);
+  const canvas = $('world');
+  const ctx = canvas.getContext('2d');
+
+  function getCompanyPerformance() {
+    return Math.round((state.morale + state.productivity + state.trust) / 3);
+  }
+
+  function showDelta(elId, delta) {
+    if (!delta) return;
+    const parent = $(elId);
+    const badge = document.createElement('span');
+    badge.className = 'delta-badge ' + (delta > 0 ? 'delta-plus' : 'delta-minus');
+    badge.textContent = (delta > 0 ? '+' : '') + delta;
+    parent.appendChild(badge);
+    setTimeout(() => badge.remove(), 2200);
+  }
+
+  function updateDashboard(deltas = {}) {
+    const perf = getCompanyPerformance();
+    $('scoreVal').innerHTML = `${state.score}`;
+    $('moraleVal').innerHTML = `${state.morale}%`;
+    $('prodVal').innerHTML = `${state.productivity}%`;
+    $('trustVal').innerHTML = `${state.trust}%`;
+    $('perfVal').innerHTML = `${perf}%`;
+
+    if (deltas.score) showDelta('scoreVal', deltas.score);
+    if (deltas.morale) showDelta('moraleVal', deltas.morale);
+    if (deltas.productivity) showDelta('prodVal', deltas.productivity);
+    if (deltas.trust) showDelta('trustVal', deltas.trust);
+    if (deltas.perf) showDelta('perfVal', deltas.perf);
+
+    $('scoreBar').style.width = Math.min(100, Math.round((state.score / 1200) * 100)) + '%';
+    $('moraleBar').style.width = state.morale + '%';
+    $('prodBar').style.width = state.productivity + '%';
+    $('trustBar').style.width = state.trust + '%';
+    $('perfBar').style.width = perf + '%';
+
+    // Overall Progress
+    const totalDone = Object.keys(state.results).length;
+    const pct = Math.round((totalDone / 12) * 100);
+    $('overallProgressText').textContent = `Overall Career Progress: ${totalDone}/12 Missions`;
+    $('overallProgressPct').textContent = `${pct}%`;
+    $('overallProgressBar').style.width = `${pct}%`;
+
+    // Level Pills & Header
+    const lvl = LEVELS[state.levelIdx];
+    $('levelSubtitle').textContent = lvl.subtitle;
+    $('rankBadge').textContent = `RANK: ${lvl.rank}`;
+    $('levelMissionHeading').textContent = `🧭 ${lvl.name} Missions`;
+
+    [0, 1, 2].forEach(idx => {
+      const pill = $('lvlPill' + idx);
+      const lvlMissions = LEVELS[idx].missions;
+      const doneCount = lvlMissions.filter(m => state.results[m.id]).length;
+      pill.className = 'lvl-pill';
+      if (doneCount === lvlMissions.length) {
+        pill.classList.add('completed');
+        pill.textContent = `✅ Lv ${idx + 1}: Done`;
+      } else if (idx === state.levelIdx) {
+        pill.classList.add('active');
+        pill.textContent = `🌟 Lv ${idx + 1}: ${idx === 0 ? 'Team Lead' : idx === 1 ? 'Manager' : 'VP'}`;
+      } else if (idx <= state.unlockedLevel) {
+        pill.textContent = `🔓 Lv ${idx + 1}`;
+      } else {
+        pill.textContent = `🔒 Lv ${idx + 1}`;
+      }
+    });
+
+    // Current Level Mission List
+    const lvlDoneCount = lvl.missions.filter(m => state.results[m.id]).length;
+    $('levelCountPill').textContent = `${lvlDoneCount}/${lvl.missions.length}`;
+
+    $('missionList').innerHTML = lvl.missions.map((m, idx) => {
+      const res = state.results[m.id];
+      const isNear = state.nearMissionIdx === idx && !res;
+      let cls = 'mission-item';
+      let statusTxt = `${m.zone} • Waiting to talk`;
+      let badge = m.emoji;
+
+      if (res) {
+        cls += res.correct ? ' done' : ' wrong-done';
+        statusTxt = res.correct ? '✅ Resolved with Excellence' : '💡 Reviewed & Coached';
+        badge = res.correct ? '🌟' : '📘';
+      } else if (isNear) {
+        cls += ' active';
+        statusTxt = '💬 Nearby! Press E or Talk';
+      }
+
+      return `
+        <div class="${cls}" style="cursor: ${res ? 'default' : 'pointer'}" onclick="window.__walkToMission(${idx})">
+          <div class="mission-icon">${badge}</div>
+          <div class="mission-info">
+            <b>${m.empName} — ${m.title}</b>
+            <small>${statusTxt}</small>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  window.__walkToMission = (idx) => {
+    if ($('quizOverlay').style.display === 'flex') return;
+    const m = LEVELS[state.levelIdx].missions[idx];
+    if (!m) return;
+    // Set target just beside the employee's desk
+    const offsetX = m.x < 400 ? 58 : -58;
+    state.player.targetX = m.x + offsetX;
+    state.player.targetY = m.y;
+  };
+
+  /* ========================================================================
+     5. WARM PASTEL INTERACTIVE CANVAS OFFICE RENDERER
+     ======================================================================== */
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawOffice() {
+    const W = canvas.width;
+    const H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    // Warm Cream Base Floor
+    ctx.fillStyle = '#FAF5EE';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle Pastel Tile Grid
+    ctx.strokeStyle = 'rgba(212, 197, 249, 0.25)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x < W; x += 39) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 0; y < H; y += 40) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+
+    // Outer Pastel Wall Frame
+    ctx.strokeStyle = '#E2D9F3';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, W - 10, H - 10);
+
+    // Four Corner Pastel Department Zones
+    const zones = [
+      { x: 24, y: 24, w: 265, h: 175, fill: '#FFECD9', border: '#FFD8BE', label: LEVELS[state.levelIdx].missions[0].zone.toUpperCase() },
+      { x: 491, y: 24, w: 265, h: 175, fill: '#EAF9F5', border: '#D1F2EB', label: LEVELS[state.levelIdx].missions[1].zone.toUpperCase() },
+      { x: 24, y: 281, w: 265, h: 175, fill: '#FDEBF2', border: '#FAD2E1', label: LEVELS[state.levelIdx].missions[2].zone.toUpperCase() },
+      { x: 491, y: 281, w: 265, h: 175, fill: '#EDF6FC', border: '#D6EAF8', label: LEVELS[state.levelIdx].missions[3].zone.toUpperCase() }
+    ];
+
+    zones.forEach(z => {
+      roundRect(ctx, z.x, z.y, z.w, z.h, 18);
+      ctx.fillStyle = z.fill;
+      ctx.fill();
+      ctx.strokeStyle = z.border;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(43, 38, 56, 0.45)';
+      ctx.font = '800 10.5px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(z.label, z.x + 14, z.y + 20);
+    });
+
+    // Central Lavender Collaboration Lounge Rug
+    roundRect(ctx, 310, 175, 160, 130, 24);
+    ctx.fillStyle = '#F3EEFC';
+    ctx.fill();
+    ctx.strokeStyle = '#D4C5F9';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    ctx.fillStyle = '#7C7393';
+    ctx.font = '800 11px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('BHARAT HUB', 390, 200);
+    ctx.font = '600 10px Inter, sans-serif';
+    ctx.fillText(LEVELS[state.levelIdx].name.toUpperCase(), 390, 215);
+
+    // Decorative Potted Pastel Plants
+    const plants = [[300, 42], [480, 42], [300, 438], [480, 438]];
+    plants.forEach(([px, py]) => {
+      ctx.fillStyle = '#F4A261';
+      ctx.beginPath(); ctx.arc(px, py + 5, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#52B788';
+      ctx.beginPath(); ctx.arc(px - 5, py - 3, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(px + 5, py - 3, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#2A9D8F';
+      ctx.beginPath(); ctx.arc(px, py - 7, 7, 0, Math.PI * 2); ctx.fill();
+    });
+
+    // Draw Desks & Employees for Current Level
+    const missions = LEVELS[state.levelIdx].missions;
+    let closestIdx = null;
+    let minDist = Infinity;
+
+    missions.forEach((m, idx) => {
+      const res = state.results[m.id];
+      const dist = Math.hypot(state.player.x - m.x, state.player.y - m.y);
+      if (!res && dist < minDist) {
+        minDist = dist;
+        closestIdx = dist < 76 ? idx : null;
+      }
+
+      // Warm Birch Wood Desk beside employee
+      const deskX = m.x < 400 ? m.x - 78 : m.x + 28;
+      roundRect(ctx, deskX, m.y - 24, 50, 48, 10);
+      ctx.fillStyle = '#EED6C4';
+      ctx.fill();
+      ctx.strokeStyle = '#D8B49A';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Pastel Laptop on Desk
+      roundRect(ctx, deskX + 13, m.y - 11, 24, 16, 4);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+
+      // Pulsing Halo if Unresolved
+      if (!res) {
+        const pulse = 31 + Math.sin(Date.now() / 240 + idx) * 4;
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, pulse, 0, Math.PI * 2);
+        ctx.strokeStyle = state.nearMissionIdx === idx ? '#8B6FC9' : 'rgba(224, 109, 151, 0.45)';
+        ctx.lineWidth = state.nearMissionIdx === idx ? 3 : 2;
+        ctx.stroke();
+      }
+
+      // Employee Avatar Circle
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, 25, 0, Math.PI * 2);
+      ctx.fillStyle = res ? (res.correct ? '#D1F2EB' : '#FFECD9') : '#FFFFFF';
+      ctx.fill();
+      ctx.strokeStyle = res ? (res.correct ? '#2A9D8F' : '#F4A261') : '#8B6FC9';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Emoji Face
+      ctx.font = '25px Arial';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(m.emoji, m.x, m.y + 1);
+
+      // Name Tag Pill below Avatar
+      const label = m.empName.split(' ')[0];
+      roundRect(ctx, m.x - 36, m.y + 29, 72, 18, 9);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.strokeStyle = '#EAE0D5';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = '#2B2638';
+      ctx.font = '700 10.5px Inter, sans-serif';
+      ctx.fillText(label, m.x, m.y + 38);
+
+      // Floating Consequence / Status Speech Bubble above Avatar
+      const bubbleTxt = res ? (res.correct ? '😊 Thriving!' : '📘 Learning') : '💬 Help?';
+      roundRect(ctx, m.x - 34, m.y - 47, 68, 18, 9);
+      ctx.fillStyle = res ? (res.correct ? '#2A9D8F' : '#F4A261') : '#E06D97';
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 9.5px Inter, sans-serif';
+      ctx.fillText(bubbleTxt, m.x, m.y - 38);
+    });
+
+    if (state.nearMissionIdx !== closestIdx) {
+      state.nearMissionIdx = closestIdx;
+      updateDashboard();
+    }
+
+    // Update Interaction Prompt & Button
+    if (state.nearMissionIdx !== null) {
+      const m = missions[state.nearMissionIdx];
+      $('nearPrompt').textContent = `💬 Near ${m.empName} (${m.title}) — Press E or click Talk!`;
+      $('interactBtn').disabled = false;
+    } else {
+      $('nearPrompt').textContent = '✨ Walk up to or click any colleague to start a conversation.';
+      $('interactBtn').disabled = true;
+    }
+
+    // Draw Click-to-Move Target Marker
+    if (state.player.targetX !== null && state.player.targetY !== null) {
+      ctx.beginPath();
+      ctx.arc(state.player.targetX, state.player.targetY, 8, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(139, 111, 201, 0.6)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // Draw Player Character (Manager Avatar)
+    const bob = Math.sin(state.player.walkTick * 0.35) * 2.2;
+    // Soft shadow
+    ctx.beginPath();
+    ctx.ellipse(state.player.x, state.player.y + 18, 14, 6, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(43, 38, 56, 0.14)';
+    ctx.fill();
+
+    // Body Circle
+    ctx.beginPath();
+    ctx.arc(state.player.x, state.player.y + bob, 18, 0, Math.PI * 2);
+    ctx.fillStyle = '#8B6FC9';
+    ctx.fill();
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Manager Icon
+    ctx.font = '19px Arial';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('🧑🏽‍💼', state.player.x, state.player.y + bob + 1);
+
+    // YOU Badge
+    roundRect(ctx, state.player.x - 22, state.player.y + 21, 44, 15, 7);
+    ctx.fillStyle = '#2B2638';
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 9px Inter, sans-serif';
+    ctx.fillText('YOU', state.player.x, state.player.y + 28.5);
+  }
+
+  function gameLoop() {
+    if (!state.running) return;
+
+    if ($('quizOverlay').style.display !== 'flex' && $('levelCompleteOverlay').style.display !== 'flex') {
+      let dx = 0, dy = 0;
+      if (state.keys.ArrowLeft || state.keys.a || state.keys.A) dx -= 1;
+      if (state.keys.ArrowRight || state.keys.d || state.keys.D) dx += 1;
+      if (state.keys.ArrowUp || state.keys.w || state.keys.W) dy -= 1;
+      if (state.keys.ArrowDown || state.keys.s || state.keys.S) dy += 1;
+
+      if (dx !== 0 || dy !== 0) {
+        state.player.targetX = null;
+        state.player.targetY = null;
+        const len = Math.hypot(dx, dy);
+        state.player.x = Math.max(36, Math.min(744, state.player.x + (dx / len) * 3.4));
+        state.player.y = Math.max(36, Math.min(444, state.player.y + (dy / len) * 3.4));
+        state.player.walkTick++;
+      } else if (state.player.targetX !== null && state.player.targetY !== null) {
+        const tx = state.player.targetX - state.player.x;
+        const ty = state.player.targetY - state.player.y;
+        const dist = Math.hypot(tx, ty);
+        if (dist > 4) {
+          state.player.x += (tx / dist) * 3.4;
+          state.player.y += (ty / dist) * 3.4;
+          state.player.walkTick++;
+        } else {
+          state.player.targetX = null;
+          state.player.targetY = null;
+          // Auto-open if walked right next to an unresolved employee
+          if (state.nearMissionIdx !== null) {
+            openMission(state.nearMissionIdx);
+          }
+        }
+      }
+    }
+
+    drawOffice();
+    state.rafId = requestAnimationFrame(gameLoop);
+  }
+
+  /* ========================================================================
+     6. CONFETTI / PETAL CELEBRATION ENGINE
+     ======================================================================== */
+  const fxCanvas = $('fxCanvas');
+  const fxCtx = fxCanvas.getContext('2d');
+  let particles = [];
+
+  function resizeFx() {
+    fxCanvas.width = window.innerWidth;
+    fxCanvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeFx);
+  resizeFx();
+
+  function launchConfetti(count = 75) {
+    const colors = ['#FFD8BE', '#FAD2E1', '#E2D9F3', '#D1F2EB', '#D6EAF8', '#F4A261', '#8B6FC9', '#2A9D8F'];
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: window.innerWidth * (0.25 + Math.random() * 0.5),
+        y: window.innerHeight * 0.35,
+        vx: (Math.random() - 0.5) * 11,
+        vy: -Math.random() * 9 - 3,
+        size: Math.random() * 8 + 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.2,
+        life: 110 + Math.random() * 40
+      });
+    }
+    if (particles.length <= count) animateConfetti();
+  }
+
+  function animateConfetti() {
+    fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.25;
+      p.rot += p.vrot;
+      p.life--;
+
+      fxCtx.save();
+      fxCtx.translate(p.x, p.y);
+      fxCtx.rotate(p.rot);
+      fxCtx.fillStyle = p.color;
+      fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+      fxCtx.restore();
+    });
+    particles = particles.filter(p => p.life > 0);
+    if (particles.length > 0) requestAnimationFrame(animateConfetti);
+  }
+
+  /* ========================================================================
+     7. SCENARIO INTERACTION, COUNTDOWN TIMER & ANSWER REACTIONS
+     ======================================================================== */
+  function clearScenarioTimer() {
+    if (state.timerId) {
+      clearInterval(state.timerId);
+      state.timerId = null;
+    }
+  }
+
+  function updateTimerUI() {
+    const pct = Math.max(0, (state.timeLeft / state.timeMax) * 100);
+    $('timerText').textContent = `${state.timeLeft}s`;
+    $('timerBarFill').style.width = `${pct}%`;
+
+    const box = $('timerBox');
+    box.classList.remove('warning', 'danger');
+    if (state.timeLeft <= 8) {
+      box.classList.add('danger');
+      $('timerBarFill').style.backgroundColor = '#E06D97';
+    } else if (state.timeLeft <= 18) {
+      box.classList.add('warning');
+      $('timerBarFill').style.backgroundColor = '#F4A261';
+    } else {
+      $('timerBarFill').style.backgroundColor = '#2A9D8F';
+    }
+  }
+
+  function startScenarioTimer() {
+    clearScenarioTimer();
+    const lvl = LEVELS[state.levelIdx];
+    state.timeMax = lvl.timeLimit;
+    state.timeLeft = lvl.timeLimit;
+    updateTimerUI();
+
+    state.timerId = setInterval(() => {
+      if (state.answered) {
+        clearScenarioTimer();
+        return;
+      }
+      state.timeLeft--;
+      updateTimerUI();
+
+      if (state.timeLeft > 0 && state.timeLeft <= 5) {
+        SFX.tick();
+      }
+
+      if (state.timeLeft <= 0) {
+        clearScenarioTimer();
+        handleTimeout();
+      }
+    }, 1000);
+  }
+
+  function openMission(idx) {
+    if (idx === null || idx === undefined) return;
+    const lvl = LEVELS[state.levelIdx];
+    const m = lvl.missions[idx];
+    if (!m || state.results[m.id]) return;
+
+    SFX.open();
+    state.activeMissionIdx = idx;
+    state.answered = false;
+    state.player.targetX = null;
+    state.player.targetY = null;
+
+    const modal = $('scenarioModal');
+    modal.classList.remove('celebrate-anim', 'support-anim');
+
+    $('theoryTag').textContent = m.theory;
+    $('empEmoji').textContent = m.emoji;
+    $('empName').textContent = m.empName;
+    $('empJob').textContent = `${m.empJob} • ${lvl.name}`;
+    $('empQuote').textContent = `"${m.quote}"`;
+    $('scenarioContext').innerHTML = `<b>📋 Workplace Context:</b> ${m.context}`;
+    $('questionPrompt').textContent = m.question;
+
+    $('cocoHintBox').classList.add('hidden');
+    $('cocoHintText').textContent = m.hint;
+    $('askHintBtn').disabled = false;
+
+    $('feedbackPanel').classList.add('hidden');
+    $('continueBtn').classList.add('hidden');
+
+    // Shuffle answer choices
+    const shuffled = m.options
+      .map((opt, origIdx) => ({ opt, origIdx, sort: Math.random() }))
+      .sort((a, b) => a.sort - b.sort);
+
+    const container = $('answersContainer');
+    container.innerHTML = '';
+    shuffled.forEach((item, displayIdx) => {
+      const btn = document.createElement('button');
+      btn.className = 'choice-btn';
+      btn.dataset.correct = item.opt.correct ? '1' : '0';
+      btn.innerHTML = `
+        <span class="choice-letter">${String.fromCharCode(65 + displayIdx)}</span>
+        <span>${item.opt.text}</span>
+      `;
+      btn.onclick = () => submitAnswer(item.opt, btn);
+      container.appendChild(btn);
+    });
+
+    $('quizOverlay').style.display = 'flex';
+    startScenarioTimer();
+
+    Coco.speak(
+      `${m.empName} says: ${m.quote} Take your time to choose the best leadership action, ${state.playerName}.`,
+      'Coco read the situation'
+    );
+  }
+
+  function submitAnswer(selectedOpt, clickedBtn) {
+    if (state.answered) return;
+    state.answered = true;
+    clearScenarioTimer();
+
+    const lvl = LEVELS[state.levelIdx];
+    const m = lvl.missions[state.activeMissionIdx];
+    const isCorrect = selectedOpt.correct;
+    const correctOpt = m.options.find(o => o.correct);
+
+    // Highlight buttons
+    [...$('answersContainer').children].forEach(btn => {
+      btn.disabled = true;
+      if (btn.dataset.correct === '1') {
+        btn.classList.add('correct');
+      } else if (btn === clickedBtn && !isCorrect) {
+        btn.classList.add('wrong');
+      }
+    });
+
+    // Update KPIs & Consequence Deltas
+    let deltas = {};
+    if (isCorrect) {
+      const timeBonus = Math.min(25, Math.floor(state.timeLeft * 0.5));
+      const pts = 100 + timeBonus;
+      state.score += pts;
+      state.morale = Math.min(100, state.morale + 8);
+      state.productivity = Math.min(100, state.productivity + 7);
+      state.trust = Math.min(100, state.trust + 8);
+      deltas = { score: pts, morale: 8, productivity: 7, trust: 8, perf: 8 };
+
+      SFX.correct();
+      launchConfetti(85);
+      $('scenarioModal').classList.add('celebrate-anim');
+    } else {
+      state.score = Math.max(0, state.score - 15);
+      state.morale = Math.max(20, state.morale - 4);
+      state.productivity = Math.max(20, state.productivity - 3);
+      state.trust = Math.max(20, state.trust - 4);
+      deltas = { score: -15, morale: -4, productivity: -3, trust: -4, perf: -4 };
+
+      SFX.wrong();
+      $('scenarioModal').classList.add('support-anim');
+    }
+
+    state.results[m.id] = { completed: true, correct: isCorrect };
+    updateDashboard(deltas);
+    drawOffice();
+
+    // Render Rich Feedback Panel
+    const fb = $('feedbackPanel');
+    fb.className = 'feedback-panel ' + (isCorrect ? 'good' : 'support');
+    fb.classList.remove('hidden');
+
+    if (isCorrect) {
+      fb.innerHTML = `
+        <div class="feedback-header">🎉 Wonderful Leadership Decision! (+${deltas.score} pts)</div>
+        <div>${selectedOpt.why}</div>
+        <div class="learning-tip"><b>💡 ${selectedOpt.tip}</b></div>
+      `;
+      Coco.speak(
+        `Fantastic job, ${state.playerName}! ${selectedOpt.why} Your team's morale and trust just went up!`,
+        'Coco is celebrating with you!'
+      );
+    } else {
+      fb.innerHTML = `
+        <div class="feedback-header">💛 Let's Reflect & Grow Together</div>
+        <div><b>Why that choice fell short:</b> ${selectedOpt.why}</div>
+        <div style="margin-top: 8px;"><b>✅ Best Management Approach:</b> ${correctOpt.text} — ${correctOpt.why}</div>
+        <div class="learning-tip"><b>📘 ${correctOpt.tip}</b></div>
+      `;
+      Coco.speak(
+        `Don't worry at all, ${state.playerName}! Every great leader learns through practice. ${selectedOpt.why} Next time, try focusing on ${correctOpt.tip.replace('Learning Tip: ', '')}`,
+        'Coco is coaching you'
+      );
+    }
+
+    const lvlDone = lvl.missions.every(item => state.results[item.id]);
+    $('continueBtn').textContent = lvlDone
+      ? (state.levelIdx === LEVELS.length - 1 ? '🏆 CLAIM YOUR LEADERSHIP CERTIFICATE →' : '🌟 VIEW LEVEL COMPLETION SUMMARY →')
+      : 'RETURN TO OFFICE →';
+    $('continueBtn').classList.remove('hidden');
+  }
+
+  function handleTimeout() {
+    if (state.answered) return;
+    state.answered = true;
+
+    const lvl = LEVELS[state.levelIdx];
+    const m = lvl.missions[state.activeMissionIdx];
+    const correctOpt = m.options.find(o => o.correct);
+
+    [...$('answersContainer').children].forEach(btn => {
+      btn.disabled = true;
+      if (btn.dataset.correct === '1') btn.classList.add('correct');
+    });
+
+    state.morale = Math.max(20, state.morale - 3);
+    state.productivity = Math.max(20, state.productivity - 3);
+    updateDashboard({ morale: -3, productivity: -3 });
+
+    SFX.wrong();
+    $('scenarioModal').classList.add('support-anim');
+    state.results[m.id] = { completed: true, correct: false };
+    drawOffice();
+
+    const fb = $('feedbackPanel');
+    fb.className = 'feedback-panel support';
+    fb.classList.remove('hidden');
+    fb.innerHTML = `
+      <div class="feedback-header">⏰ Time's Up — No Worries, Let's Review!</div>
+      <div>In fast-paced workplaces, timely decisions matter. Here is the strongest management response for ${m.empName}:</div>
+      <div style="margin-top: 8px;"><b>✅ Best Decision:</b> ${correctOpt.text} — ${correctOpt.why}</div>
+      <div class="learning-tip"><b>📘 ${correctOpt.tip}</b></div>
+    `;
+
+    Coco.speak(
+      `Time ran out on that one, ${state.playerName}, and that is completely okay! Let's review the best approach together. ${correctOpt.why}`,
+      'Coco is guiding you'
+    );
+
+    const lvlDone = lvl.missions.every(item => state.results[item.id]);
+    $('continueBtn').textContent = lvlDone
+      ? (state.levelIdx === LEVELS.length - 1 ? '🏆 CLAIM YOUR LEADERSHIP CERTIFICATE →' : '🌟 VIEW LEVEL COMPLETION SUMMARY →')
+      : 'RETURN TO OFFICE →';
+    $('continueBtn').classList.remove('hidden');
+  }
+
+  /* ========================================================================
+     8. LEVEL PROGRESSION & FINAL CERTIFICATE FLOW
+     ======================================================================== */
+  function handleContinueFromModal() {
+    $('quizOverlay').style.display = 'none';
+    const lvl = LEVELS[state.levelIdx];
+    const lvlDone = lvl.missions.every(m => state.results[m.id]);
+
+    if (!lvlDone) {
+      const remaining = lvl.missions.filter(m => !state.results[m.id]).length;
+      Coco.speak(
+        `Great progress! You have ${remaining} colleague${remaining > 1 ? 's' : ''} left to support in ${lvl.name}.`,
+        'Coco • Ready for next colleague'
+      );
+      return;
+    }
+
+    // Current level completed!
+    SFX.levelUp();
+    launchConfetti(120);
+
+    if (state.levelIdx < LEVELS.length - 1) {
+      const nextIdx = state.levelIdx + 1;
+      state.unlockedLevel = Math.max(state.unlockedLevel, nextIdx);
+      const nextLvl = LEVELS[nextIdx];
+
+      $('lvlCompleteBadge').textContent = `${lvl.name.toUpperCase()} COMPLETED!`;
+      $('lvlCompleteTitle').textContent = `Promoted to ${lvl.nextRank}!`;
+      $('lvlCompleteDesc').textContent = `Wonderful work, ${state.playerName}! You've unlocked ${nextLvl.name}, where you will tackle ${nextLvl.subtitle.split('—')[1].trim()}.`;
+      $('lvlStatScore').textContent = state.score;
+      $('lvlStatMorale').textContent = state.morale + '%';
+      $('lvlStatPerf').textContent = getCompanyPerformance() + '%';
+      $('nextLevelBtn').textContent = `🚀 ENTER ${nextLvl.name.toUpperCase()} →`;
+
+      $('levelCompleteOverlay').style.display = 'flex';
+      Coco.speak(
+        `Congratulations ${state.playerName}! You have completed ${lvl.name} and earned a promotion to ${lvl.nextRank}! Ready for your next leadership challenge?`,
+        'Coco • Level Complete Celebration!'
+      );
+    } else {
+      showFinalCertificate();
+    }
+  }
+
+  function advanceToNextLevel() {
+    $('levelCompleteOverlay').style.display = 'none';
+    state.levelIdx++;
+    state.player = { x: 390, y: 245, targetX: null, targetY: null, walkTick: 0 };
+    updateDashboard();
+    drawOffice();
+
+    const nextLvl = LEVELS[state.levelIdx];
+    Coco.speak(nextLvl.intro, `Coco • ${nextLvl.name}`);
+  }
+
+  function showFinalCertificate() {
+    state.running = false;
+    cancelAnimationFrame(state.rafId);
+
+    const perf = getCompanyPerformance();
+    $('certWinnerName').textContent = state.playerName;
+    $('finalSummaryText').textContent = `Final Score: ${state.score} pts • Employee Morale: ${state.morale}% • Productivity: ${state.productivity}% • Company Health: ${perf}%`;
+    $('certMetrics').textContent = `FINAL SCORE: ${state.score} PTS • COMPANY HEALTH: ${perf}% • MORALE: ${state.morale}%`;
+    $('certDate').textContent = `AWARDED ON ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+
+    $('finishscreen').classList.remove('hidden');
+    launchConfetti(140);
+
+    const closingMsg = `Heartiest congratulations, ${state.playerName}! You have completed all three levels of Bharat Manager with a leadership score of ${state.score} and company health at ${perf} percent. Remember, true leadership is lifting others with empathy, clarity, and integrity. I am so proud of you!`;
+    Coco.speak(closingMsg, 'Coco • Graduation Message');
+  }
+
+  /* ========================================================================
+     9. EVENT LISTENERS (KEYBOARD, CANVAS CLICK/TAP, D-PAD, BUTTONS)
+     ======================================================================== */
+  $('startBtn').onclick = () => {
+    const val = $('playerName').value.trim();
+    state.playerName = val || 'Future CEO';
+    ensureAudio();
+    SFX.levelUp();
+
+    $('startscreen').classList.add('hidden');
+    state.running = true;
+    updateDashboard();
+    drawOffice();
+    gameLoop();
+
+    Coco.speak(
+      `Namaste ${state.playerName}! Welcome to Bharat Enterprises. I am Coco, your leadership guide. Move around the office using W A S D, arrow keys, or by clicking on the floor, and talk to your team members to solve workplace challenges!`,
+      'Coco • Welcome Guide'
+    );
+  };
+
+  $('interactBtn').onclick = () => openMission(state.nearMissionIdx);
+  $('listenEmpBtn').onclick = () => {
+    const m = LEVELS[state.levelIdx].missions[state.activeMissionIdx];
+    if (m) Coco.speak(`${m.empName} says: ${m.quote} ${m.context}`, 'Coco reading scenario');
+  };
+
+  $('askHintBtn').onclick = () => {
+    const m = LEVELS[state.levelIdx].missions[state.activeMissionIdx];
+    if (!m) return;
+    $('cocoHintBox').classList.remove('hidden');
+    $('askHintBtn').disabled = true;
+    Coco.speak(`Here is a gentle hint, ${state.playerName}: ${m.hint}`, 'Coco giving a hint');
+  };
+
+  $('continueBtn').onclick = handleContinueFromModal;
+  $('nextLevelBtn').onclick = advanceToNextLevel;
+
+  $('voiceToggleBtn').onclick = () => {
+    Coco.enabled = !Coco.enabled;
+    $('voiceToggleBtn').textContent = Coco.enabled ? '🔊 Voice: ON' : '🔇 Voice: OFF';
+    if (!Coco.enabled) Coco.stop();
+    else if (Coco.lastMessage) Coco.speak(Coco.lastMessage);
+  };
+
+  $('replayCocoBtn').onclick = () => {
+    if (Coco.lastMessage) Coco.speak(Coco.lastMessage, 'Coco replaying message');
+  };
+
+  $('replayFinalCocoBtn').onclick = () => {
+    if (Coco.lastMessage) Coco.speak(Coco.lastMessage, 'Coco closing message');
+  };
+
+  $('playAgainBtn').onclick = () => {
+    Coco.stop();
+    clearScenarioTimer();
+    state.levelIdx = 0;
+    state.unlockedLevel = 0;
+    state.score = 0;
+    state.morale = 65;
+    state.productivity = 65;
+    state.trust = 65;
+    state.results = {};
+    state.player = { x: 390, y: 245, targetX: null, targetY: null, walkTick: 0 };
+    $('finishscreen').classList.add('hidden');
+    $('startscreen').classList.remove('hidden');
+    updateDashboard();
+    drawOffice();
+  };
+
+  // Canvas Click / Tap-to-Move or Direct Employee Click
+  canvas.addEventListener('pointerdown', e => {
+    if (!state.running || $('quizOverlay').style.display === 'flex') return;
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const cx = (e.clientX - rect.left) * scaleX;
+    const cy = (e.clientY - rect.top) * scaleY;
+
+    // Check if user tapped directly on an employee avatar
+    const missions = LEVELS[state.levelIdx].missions;
+    const clickedIdx = missions.findIndex(m => !state.results[m.id] && Math.hypot(cx - m.x, cy - m.y) < 38);
+    if (clickedIdx !== -1) {
+      if (Math.hypot(state.player.x - missions[clickedIdx].x, state.player.y - missions[clickedIdx].y) < 82) {
+        openMission(clickedIdx);
+      } else {
+        window.__walkToMission(clickedIdx);
+      }
+      return;
+    }
+
+    state.player.targetX = Math.max(36, Math.min(744, cx));
+    state.player.targetY = Math.max(36, Math.min(444, cy));
+  });
+
+  // Keyboard Controls
+  window.addEventListener('keydown', e => {
+    if (!state.running) return;
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key) && document.activeElement !== $('playerName')) {
+      e.preventDefault();
+    }
+    state.keys[e.key] = true;
+    if ((e.key === 'e' || e.key === 'E' || e.key === ' ') && $('quizOverlay').style.display !== 'flex' && $('levelCompleteOverlay').style.display !== 'flex') {
+      if (state.nearMissionIdx !== null) openMission(state.nearMissionIdx);
+    }
+  });
+
+  window.addEventListener('keyup', e => {
+    state.keys[e.key] = false;
+  });
+
+  // Mobile / On-screen D-Pad
+  document.querySelectorAll('[data-key]').forEach(btn => {
+    const k = btn.dataset.key;
+    btn.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      state.keys[k] = true;
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => {
+      btn.addEventListener(ev, () => { state.keys[k] = false; });
+    });
+  });
+
+  // Initial Draw
+  updateDashboard();
+  drawOffice();
+})();
+</script>
+</body>
+</html>
